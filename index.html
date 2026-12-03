@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Linux Hub — Карманные ОС в Telegram</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hub-container">
+        <header class="hub-header">
+            <div class="logo-line">
+                <span class="prompt">root@tg-hub:~#</span> <span class="cmd">./launch_os.sh</span><span class="cursor">_</span>
+            </div>
+            <p class="subtitle">100% Client-Side эмуляция 32-битных Linux на базе WebAssembly. Без серверов и регистрации.</p>
+        </header>
+
+        <section class="section-block">
+            <div class="section-title">[ ДОСТУПНЫЕ СИСТЕМЫ — v1.0 ]</div>
+            
+            <div class="distro-card active-distro" id="btn-launch-alpine">
+                <div class="distro-header">
+                    <span class="distro-name">🏔️ Alpine Linux 3.24 (x86)</span>
+                    <span class="badge-ready">ONLINE • ~49 МБ</span>
+                </div>
+                <p class="distro-desc">Сверхлегкий консольный дистрибутив. Идеален для изучения Bash, Vim, Python и сетевых утилит. Есть точки сохранения.</p>
+                <div class="distro-footer">
+                    <span class="launch-btn">▶ ЗАПУСТИТЬ ТЕРМИНАЛ</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-title">[ В РАЗРАБОТКЕ — ROADMAP ]</div>
+            
+            <div class="distro-card locked-distro">
+                <div class="distro-header">
+                    <span class="distro-name">🌀 Debian Minimal (i386)</span>
+                    <span class="badge-soon">v1.5 • ~140 МБ</span>
+                </div>
+                <p class="distro-desc">Классический Debian с пакетным менеджером apt и предустановленным Python.</p>
+            </div>
+
+            <div class="distro-card locked-distro">
+                <div class="distro-header">
+                    <span class="distro-name">📐 Arch Linux 32 Mini</span>
+                    <span class="badge-soon">v1.5 • ~150 МБ</span>
+                </div>
+                <p class="distro-desc">Минималистичная сборка для любителей pacman и тонкой настройки ядра.</p>
+            </div>
+        </section>
+
+        <section class="actions-grid">
+            <button id="btn-channel" class="action-card channel-btn">
+                <span class="icon">📢</span>
+                <div class="action-text">
+                    <strong>Канал проекта</strong>
+                    <span>Новости, гайды и релизы</span>
+                </div>
+            </button>
+
+            <button id="btn-donate" class="action-card donate-btn">
+                <span class="icon">⭐</span>
+                <div class="action-text">
+                    <strong>Поддержать (Stars)</strong>
+                    <span>На рекламу и новые ОС</span>
+                </div>
+            </button>
+        </section>
+
+        <section class="section-block">
+            <div class="section-title">[ ТОП СПОНСОРОВ ПРОЕКТА ]</div>
+            <div class="leaderboard-box" id="leaderboard-list">
+                <div class="lb-row" style="color: #8b949e; justify-content: center; text-align: center;">
+                    Список спонсоров пока пуст. Приём Stars откроется после переезда на Telegram Serverless.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="donate-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>⭐ Поддержка развития</span>
+                <button id="btn-close-modal">✕</button>
+            </div>
+            <p class="modal-desc">Проект полностью бесплатный. Все собранные Stars пойдут на продвижение в Telegram Ads и добавление новых дистрибутивов.</p>
+            <div class="stars-grid">
+                <button class="star-preset" data-stars="50">⭐ 50</button>
+                <button class="star-preset" data-stars="100">⭐ 100</button>
+                <button class="star-preset" data-stars="250">⭐ 250</button>
+                <button class="star-preset" data-stars="500">⭐ 500</button>
+            </div>
+            <div id="donate-status" class="donate-status"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
