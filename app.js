@@ -1,6 +1,6 @@
 const CONFIG = {
     ALPINE_BOT_USERNAME: "alpine_pocket_bot",
-    CHANNEL_USERNAME: "linux_pocket_news",
+    CHANNEL_USERNAME: "linux_pocket_channel",
     LOCAL_ALPINE_URL: "http://localhost:8085"
 };
 
