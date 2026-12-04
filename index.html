@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Linux Hub — Карманные ОС в Telegram</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="hub-container">
@@ -16,7 +16,7 @@
         </header>
 
         <section class="section-block">
-            <div class="section-title">[ ДОСТУПНЫЕ СИСТЕМЫ — v1.0 ]</div>
+            <div class="section-title">[ ДОСТУПНЫЕ СИСТЕМЫ — v1.5 ]</div>
             
             <div class="distro-card active-distro" id="btn-launch-alpine">
                 <div class="distro-header">
@@ -28,25 +28,28 @@
                     <span class="launch-btn">▶ ЗАПУСТИТЬ ТЕРМИНАЛ</span>
                 </div>
             </div>
+
+            <div class="distro-card active-distro" id="btn-launch-debian">
+                <div class="distro-header">
+                    <span class="distro-name">🌀 Debian GNU/Linux 12 (i386)</span>
+                    <span class="badge-ready">ONLINE • ~97 МБ</span>
+                </div>
+                <p class="distro-desc">Классический Debian Bookworm с пакетным менеджером apt, авто-сетью и 512 МБ ОЗУ. Поддерживает точки сохранения.</p>
+                <div class="distro-footer">
+                    <span class="launch-btn">▶ ЗАПУСТИТЬ ТЕРМИНАЛ</span>
+                </div>
+            </div>
         </section>
 
         <section class="section-block">
             <div class="section-title">[ В РАЗРАБОТКЕ — ROADMAP ]</div>
-            
-            <div class="distro-card locked-distro">
-                <div class="distro-header">
-                    <span class="distro-name">🌀 Debian Minimal (i386)</span>
-                    <span class="badge-soon">v1.5 • ~140 МБ</span>
-                </div>
-                <p class="distro-desc">Классический Debian с пакетным менеджером apt и предустановленным Python.</p>
-            </div>
 
             <div class="distro-card locked-distro">
                 <div class="distro-header">
                     <span class="distro-name">📐 Arch Linux 32 Mini</span>
-                    <span class="badge-soon">v1.5 • ~150 МБ</span>
+                    <span class="badge-soon">v2.0 • ~90 МБ</span>
                 </div>
-                <p class="distro-desc">Минималистичная сборка для любителей pacman и тонкой настройки ядра.</p>
+                <p class="distro-desc">Минималистичная сборка для любителей pacman и тонкой настройки системы.</p>
             </div>
         </section>
 
@@ -95,6 +98,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=5"></script>
 </body>
 </html>

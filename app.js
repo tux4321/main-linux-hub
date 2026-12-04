@@ -1,7 +1,9 @@
 const CONFIG = {
     ALPINE_APP_PATH: "alpine_pocket_bot/app",
+    DEBIAN_APP_PATH: "debian_pocket_bot/app",
     CHANNEL_USERNAME: "linux_pocket_channel",
-    LOCAL_ALPINE_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/alpine-mini-bot/"
+    LOCAL_ALPINE_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/alpine-mini-bot/",
+    LOCAL_DEBIAN_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/debian-mini-bot/"
 };
 
 (function loadTgSdk() {
@@ -28,14 +30,22 @@ function haptic(style = "light") {
 
 const tgBaseUrl = "https://" + ["t", "me"].join(".") + "/";
 
-document.getElementById("btn-launch-alpine").addEventListener("click", () => {
+function openMiniApp(appPath, fallbackUrl) {
     haptic("medium");
-    const appLink = `${tgBaseUrl}${CONFIG.ALPINE_APP_PATH}`;
+    const appLink = `${tgBaseUrl}${appPath}`;
     if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(appLink);
     } else {
-        window.location.href = CONFIG.LOCAL_ALPINE_URL;
+        window.location.href = fallbackUrl;
     }
+}
+
+document.getElementById("btn-launch-alpine").addEventListener("click", () => {
+    openMiniApp(CONFIG.ALPINE_APP_PATH, CONFIG.LOCAL_ALPINE_URL);
+});
+
+document.getElementById("btn-launch-debian").addEventListener("click", () => {
+    openMiniApp(CONFIG.DEBIAN_APP_PATH, CONFIG.LOCAL_DEBIAN_URL);
 });
 
 document.getElementById("btn-channel").addEventListener("click", () => {
