@@ -1,7 +1,7 @@
 const CONFIG = {
-    ALPINE_BOT_USERNAME: "alpine_pocket_bot",
+    ALPINE_APP_PATH: "alpine_pocket_bot/app",
     CHANNEL_USERNAME: "linux_pocket_channel",
-    LOCAL_ALPINE_URL: "http://localhost:8085"
+    LOCAL_ALPINE_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/alpine-mini-bot/"
 };
 
 (function loadTgSdk() {
@@ -30,17 +30,18 @@ const tgBaseUrl = "https://" + ["t", "me"].join(".") + "/";
 
 document.getElementById("btn-launch-alpine").addEventListener("click", () => {
     haptic("medium");
-    if (tg && tg.initData) {
-        tg.openTelegramLink(`${tgBaseUrl}${CONFIG.ALPINE_BOT_USERNAME}/app`);
+    const appLink = `${tgBaseUrl}${CONFIG.ALPINE_APP_PATH}`;
+    if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(appLink);
     } else {
-        window.open(CONFIG.LOCAL_ALPINE_URL, "_blank");
+        window.location.href = CONFIG.LOCAL_ALPINE_URL;
     }
 });
 
 document.getElementById("btn-channel").addEventListener("click", () => {
     haptic("light");
     const channelUrl = `${tgBaseUrl}${CONFIG.CHANNEL_USERNAME}`;
-    if (tg && tg.initData) {
+    if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(channelUrl);
     } else {
         window.open(channelUrl, "_blank");
