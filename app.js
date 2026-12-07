@@ -1,7 +1,11 @@
 const CONFIG = {
-    ALPINE_BOT_USERNAME: "alpine_pocket_bot",
-    CHANNEL_USERNAME: "linux_pocket_news",
-    LOCAL_ALPINE_URL: "http://localhost:8085"
+    ALPINE_APP_PATH: "alpine_pocket_bot/app",
+    DEBIAN_APP_PATH: "debian_pocket_bot/app",
+    ARCH_APP_PATH: "ВАШ_БОТ/КОРОТКОЕ_ИМЯ",
+    CHANNEL_USERNAME: "linux_pocket_channel",
+    LOCAL_ALPINE_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/alpine-mini-bot/",
+    LOCAL_DEBIAN_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/debian-mini-bot/",
+    LOCAL_ARCH_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/arch-mini-bot/"
 };
 
 (function loadTgSdk() {
@@ -28,19 +32,32 @@ function haptic(style = "light") {
 
 const tgBaseUrl = "https://" + ["t", "me"].join(".") + "/";
 
-document.getElementById("btn-launch-alpine").addEventListener("click", () => {
+function openMiniApp(appPath, fallbackUrl) {
     haptic("medium");
-    if (tg && tg.initData) {
-        tg.openTelegramLink(`${tgBaseUrl}${CONFIG.ALPINE_BOT_USERNAME}/app`);
+    const appLink = `${tgBaseUrl}${appPath}`;
+    if (tg && typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(appLink);
     } else {
-        window.open(CONFIG.LOCAL_ALPINE_URL, "_blank");
+        window.location.href = fallbackUrl;
     }
+}
+
+document.getElementById("btn-launch-alpine").addEventListener("click", () => {
+    openMiniApp(CONFIG.ALPINE_APP_PATH, CONFIG.LOCAL_ALPINE_URL);
+});
+
+document.getElementById("btn-launch-debian").addEventListener("click", () => {
+    openMiniApp(CONFIG.DEBIAN_APP_PATH, CONFIG.LOCAL_DEBIAN_URL);
+});
+
+document.getElementById("btn-launch-arch").addEventListener("click", () => {
+    openMiniApp(CONFIG.ARCH_APP_PATH, CONFIG.LOCAL_ARCH_URL);
 });
 
 document.getElementById("btn-channel").addEventListener("click", () => {
     haptic("light");
     const channelUrl = `${tgBaseUrl}${CONFIG.CHANNEL_USERNAME}`;
-    if (tg && tg.initData) {
+    if (tg && typeof tg.openTelegramLink === "function") {
         tg.openTelegramLink(channelUrl);
     } else {
         window.open(channelUrl, "_blank");
