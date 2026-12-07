@@ -1,7 +1,7 @@
 const CONFIG = {
     ALPINE_APP_PATH: "alpine_pocket_bot/app",
     DEBIAN_APP_PATH: "debian_pocket_bot/app",
-    ARCH_APP_PATH: "ВАШ_БОТ/КОРОТКОЕ_ИМЯ",
+    ARCH_APP_PATH: "arch_mini_terminal_bot/arch",
     CHANNEL_USERNAME: "linux_pocket_channel",
     LOCAL_ALPINE_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/alpine-mini-bot/",
     LOCAL_DEBIAN_URL: "https://" + ["tux4321", "github", "io"].join(".") + "/debian-mini-bot/",
