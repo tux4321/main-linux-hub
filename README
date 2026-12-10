@@ -1,0 +1,66 @@
+# 🐧 Linux Pocket — GNU/Linux Right Inside Telegram
+
+
+**Linux Pocket** is an open-source ecosystem of Telegram Mini Apps that lets anyone launch real GNU/Linux environments right on their smartphone or desktop — no installation, no virtual machines, and no prior setup required.
+
+Whether you want to test shell commands on the go, learn the basics of Linux, or introduce friends to the world of Free Software, Linux Pocket puts a terminal in your pocket.
+
+---
+
+## 🚀 Try It Now on Telegram
+
+* 🏠 **Main Hub Bot:** @linux_pocket_hub_bot
+* 📰 **News Channel:** https://t.me/linux_pocket_channel
+* 💬 **Community Chat:** https://t.me/linux_pocket_chat
+
+---
+
+## 📦 Ecosystem & Repositories
+
+The project is split into modular open-source repositories:
+
+
+| Distribution | Source Code | Best For |
+| :--- | :--- | :--- |
+| **Debian 12 (32-bit)** | https://github.com/tux4321/debian-mini-bot | Rock-solid stability & beginners |
+| **Arch Linux Mini** | https://github.com/tux4321/arch-mini-bot | Rolling-release enthusiasts & DIY |
+| **Alpine Linux (32-bit)** | https://github.com/tux4321/alpine-mini-bot | Ultra-lightweight & fast sandbox |
+
+---
+
+## ✨ Features
+
+* **Zero Setup:** Runs instantly inside Telegram Web, Mobile, and Desktop.
+* **Safe Sandbox:** Experiment with commands, configs, and packages without breaking your main OS.
+* **100% Free & Open Source:** Built in the spirit of the GNU philosophy — free to use, study, modify, and share.
+
+---
+
+## 🛠️ Self-Hosting the Hub
+
+The hub is built with pure HTML, CSS, and vanilla JavaScript — zero build steps required:
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/tux4321/main-linux-hub
+   ```
+2. Open `index.html` in your browser or host it on GitHub Pages, Nginx, or any static web server.
+
+---
+
+## 🤝 Contributing
+
+Contributions, bug reports, and feature requests are always welcome! Feel free to open an Issue or submit a Pull Request.
+
+## 📜 License
+
+This project is dual-licensed under either of:
+
+* **GNU General Public License v3.0** ([LICENSE-GPL](LICENSE-GPL))
+* **MIT License** ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.
+
+
+
+This dual-licensing applies to the entire Linux Pocket ecosystem, including debian-mini-bot, arch-mini-bot, and alpine-mini-bot.
